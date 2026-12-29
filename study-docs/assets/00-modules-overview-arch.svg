@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 650" width="880" height="650" role="img" aria-label="Pi 项目五层整体架构全景图">
+  <defs>
+    <marker id="arrow-down" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+    <style>
+      .title { font: 700 18px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif; fill: #0F172A; }
+      .layer-title { font: 700 13px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif; }
+      .box-title { font: 700 13px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif; fill: #0F172A; }
+      .box-sub { font: 400 11.5px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif; fill: #475569; }
+    </style>
+  </defs>
+
+  <!-- Card Background -->
+  <rect x="8" y="8" width="864" height="634" rx="16" fill="#FAFBFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="440" y="38" text-anchor="middle" class="title">Pi Monorepo 五层整体架构全景图（自顶向下依赖）</text>
+
+  <!-- Layer 5 -->
+  <rect x="26" y="56" width="828" height="96" rx="12" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.5"/>
+  <text x="42" y="77" class="layer-title" fill="#BE123C">5. 跨端工作台应用层（apps/）</text>
+  <rect x="42" y="88" width="256" height="52" rx="8" fill="#FFFFFF" stroke="#FB7185" stroke-width="1.4"/>
+  <text x="170" y="110" text-anchor="middle" class="box-title">apps/roam</text>
+  <text x="170" y="128" text-anchor="middle" class="box-sub">Web / 服务端工作台与 40+ 插件生态</text>
+  <rect x="312" y="88" width="256" height="52" rx="8" fill="#FFFFFF" stroke="#FB7185" stroke-width="1.4"/>
+  <text x="440" y="110" text-anchor="middle" class="box-title">apps/roam-mac</text>
+  <text x="440" y="128" text-anchor="middle" class="box-sub">macOS 原生桌面客户端（Swift）</text>
+  <rect x="582" y="88" width="256" height="52" rx="8" fill="#FFFFFF" stroke="#FB7185" stroke-width="1.4"/>
+  <text x="710" y="110" text-anchor="middle" class="box-title">apps/roam-windows</text>
+  <text x="710" y="128" text-anchor="middle" class="box-sub">Windows 原生桌面客户端（C#/.NET）</text>
+
+  <line x1="440" y1="152" x2="440" y2="170" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrow-down)"/>
+
+  <!-- Layer 4 -->
+  <rect x="26" y="174" width="828" height="96" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
+  <text x="42" y="195" class="layer-title" fill="#1D4ED8">4. 终端产品与交互层</text>
+  <rect x="42" y="206" width="388" height="52" rx="8" fill="#FFFFFF" stroke="#60A5FA" stroke-width="1.4"/>
+  <text x="236" y="228" text-anchor="middle" class="box-title">packages/coding-agent</text>
+  <text x="236" y="246" text-anchor="middle" class="box-sub">交互式编程助手 CLI / RPC / TypeScript SDK</text>
+  <rect x="450" y="206" width="388" height="52" rx="8" fill="#FFFFFF" stroke="#60A5FA" stroke-width="1.4"/>
+  <text x="644" y="228" text-anchor="middle" class="box-title">packages/tui</text>
+  <text x="644" y="246" text-anchor="middle" class="box-sub">差分渲染终端 UI 库（流式 Markdown / 公式 / 图片）</text>
+
+  <line x1="440" y1="270" x2="440" y2="288" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrow-down)"/>
+
+  <!-- Layer 3 -->
+  <rect x="26" y="292" width="828" height="96" rx="12" fill="#EEF2FF" stroke="#A5B4FC" stroke-width="1.5"/>
+  <text x="42" y="313" class="layer-title" fill="#4338CA">3. 运行时编排、持久化与评测层</text>
+  <rect x="42" y="324" width="188" height="52" rx="8" fill="#FFFFFF" stroke="#818CF8" stroke-width="1.4"/>
+  <text x="136" y="346" text-anchor="middle" class="box-title">packages/chord</text>
+  <text x="136" y="364" text-anchor="middle" class="box-sub">跨进程对象运行时（v2）</text>
+  <rect x="244" y="324" width="188" height="52" rx="8" fill="#FFFFFF" stroke="#818CF8" stroke-width="1.4"/>
+  <text x="338" y="346" text-anchor="middle" class="box-title">packages/durable</text>
+  <text x="338" y="364" text-anchor="middle" class="box-sub">持久化会话 / 任务 / 文档</text>
+  <rect x="446" y="324" width="188" height="52" rx="8" fill="#FFFFFF" stroke="#818CF8" stroke-width="1.4"/>
+  <text x="540" y="346" text-anchor="middle" class="box-title">packages/codemode</text>
+  <text x="540" y="364" text-anchor="middle" class="box-sub">代码执行式工具编排</text>
+  <rect x="648" y="324" width="190" height="52" rx="8" fill="#FFFFFF" stroke="#818CF8" stroke-width="1.4"/>
+  <text x="743" y="346" text-anchor="middle" class="box-title">packages/evals</text>
+  <text x="743" y="364" text-anchor="middle" class="box-sub">Agent 自动化评测体系</text>
+
+  <line x1="440" y1="388" x2="440" y2="406" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrow-down)"/>
+
+  <!-- Layer 2 -->
+  <rect x="26" y="410" width="828" height="96" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.5"/>
+  <text x="42" y="431" class="layer-title" fill="#047857">2. Agent 核心引擎与工具底座层</text>
+  <rect x="42" y="442" width="256" height="52" rx="8" fill="#FFFFFF" stroke="#34D399" stroke-width="1.4"/>
+  <text x="170" y="464" text-anchor="middle" class="box-title">packages/agent</text>
+  <text x="170" y="482" text-anchor="middle" class="box-sub">极简核心 Agent Loop（6 文件）</text>
+  <rect x="312" y="442" width="256" height="52" rx="8" fill="#FFFFFF" stroke="#34D399" stroke-width="1.4"/>
+  <text x="440" y="464" text-anchor="middle" class="box-title">packages/env</text>
+  <text x="440" y="482" text-anchor="middle" class="box-sub">本地/远程环境抽象 &amp; Rust Daemon</text>
+  <rect x="582" y="442" width="256" height="52" rx="8" fill="#FFFFFF" stroke="#34D399" stroke-width="1.4"/>
+  <text x="710" y="464" text-anchor="middle" class="box-title">packages/mcp</text>
+  <text x="710" y="482" text-anchor="middle" class="box-sub">MCP 协议客户端、传输层与限流</text>
+
+  <line x1="440" y1="506" x2="440" y2="524" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrow-down)"/>
+
+  <!-- Layer 1 -->
+  <rect x="26" y="528" width="828" height="96" rx="12" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.5"/>
+  <text x="42" y="549" class="layer-title" fill="#B45309">1. 地基与契约层</text>
+  <rect x="42" y="560" width="256" height="52" rx="8" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.4"/>
+  <text x="170" y="582" text-anchor="middle" class="box-title">packages/ai</text>
+  <text x="170" y="600" text-anchor="middle" class="box-sub">统一多厂商 LLM 流式抽象层</text>
+  <rect x="312" y="560" width="256" height="52" rx="8" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.4"/>
+  <text x="440" y="582" text-anchor="middle" class="box-title">packages/schema</text>
+  <text x="440" y="600" text-anchor="middle" class="box-sub">无 eval 极速 Schema 校验与容错</text>
+  <rect x="582" y="560" width="256" height="52" rx="8" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.4"/>
+  <text x="710" y="582" text-anchor="middle" class="box-title">packages/telemetry</text>
+  <text x="710" y="600" text-anchor="middle" class="box-sub">厂商中立遥测与指标契约</text>
+</svg>
