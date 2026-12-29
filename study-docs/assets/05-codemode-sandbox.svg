@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 760" width="1120" height="760">
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 22px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 13px; fill: #475569; }
+      .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; rx: 14; ry: 14; }
+      .card-blue { fill: #eff6ff; stroke: #3b82f6; stroke-width: 2; rx: 14; ry: 14; }
+      .card-amber { fill: #fffbeb; stroke: #f59e0b; stroke-width: 2; rx: 14; ry: 14; }
+      .card-emerald { fill: #ecfdf5; stroke: #10b981; stroke-width: 2; rx: 14; ry: 14; }
+      .card-violet { fill: #f5f3ff; stroke: #8b5cf6; stroke-width: 2; rx: 14; ry: 14; }
+      .card-rose { fill: #fff1f2; stroke: #f43f5e; stroke-width: 1.8; rx: 12; ry: 12; }
+      .pill { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.2; rx: 8; ry: 8; }
+      .h2 { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 15px; font-weight: 700; fill: #0f172a; }
+      .h3 { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 13px; font-weight: 700; fill: #1e293b; }
+      .body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 12px; fill: #334155; }
+      .small { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 11px; fill: #64748b; }
+      .badge-blue { fill: #2563eb; rx: 6; ry: 6; }
+      .badge-amber { fill: #d97706; rx: 6; ry: 6; }
+      .badge-emerald { fill: #059669; rx: 6; ry: 6; }
+      .badge-violet { fill: #7c3aed; rx: 6; ry: 6; }
+      .badge-text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 11px; font-weight: 700; fill: #ffffff; }
+      .arrow { stroke: #475569; stroke-width: 2; fill: none; marker-end: url(#arrowhead); }
+      .arrow-blue { stroke: #2563eb; stroke-width: 2; fill: none; marker-end: url(#arrowhead-blue); }
+      .arrow-emerald { stroke: #059669; stroke-width: 2; fill: none; marker-end: url(#arrowhead-emerald); }
+      .arrow-dashed { stroke: #7c3aed; stroke-width: 1.8; stroke-dasharray: 6 4; fill: none; marker-end: url(#arrowhead-violet); }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#475569"/>
+    </marker>
+    <marker id="arrowhead-blue" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#2563eb"/>
+    </marker>
+    <marker id="arrowhead-emerald" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#059669"/>
+    </marker>
+    <marker id="arrowhead-violet" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#7c3aed"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="760" class="bg"/>
+
+  <!-- Header -->
+  <text x="40" y="44" class="title">packages/codemode 运行时全景图（0 基础非代码版）</text>
+  <text x="40" y="68" class="subtitle">核心思路：让 AI 一次写完「多步编排清单」，放进无网无盘的玻璃沙盒里安全跑完，只把最终精华结果带回对话</text>
+
+  <!-- Step 1: Top Row - Prompt Catalog & AI Script -->
+  <rect x="40" y="92" width="490" height="112" class="card-blue"/>
+  <rect x="56" y="106" width="96" height="22" class="badge-blue"/>
+  <text x="104" y="121" text-anchor="middle" class="badge-text">① 货架精简目录</text>
+  <text x="164" y="122" class="h2">按预算给 AI 看「精简菜单 + 返回值说明」</text>
+  <text x="56" y="148" class="body">• 目录分层：先给每组工具写一行摘要，避免百个工具撑爆上下文</text>
+  <text x="56" y="168" class="body">• 类型说明书：自动把工具规则转成易读说明与数值/长度约束</text>
+  <text x="56" y="188" class="body">• 返回值提示：提前告诉 AI 哪些工具返回纯文本、哪些返回结构化对象</text>
+
+  <rect x="590" y="92" width="490" height="112" class="card"/>
+  <rect x="606" y="106" width="96" height="22" class="badge-blue"/>
+  <text x="654" y="121" text-anchor="middle" class="badge-text">② AI 编写清单</text>
+  <text x="714" y="122" class="h2">模型一次提交完整编排脚本 + 首行配置</text>
+  <text x="606" y="148" class="body">• 把「读文件 + 循环筛选 + 汇总统计」合并成一次行动，省去反复来回</text>
+  <text x="606" y="168" class="body">• 首行校验：超时等运行选项必须写在第一行，放错位置直接拦截</text>
+  <text x="606" y="188" class="body">• 明确边界：提示词提前告知沙盒里没有系统文件、网络和定时器</text>
+
+  <line x1="530" y1="148" x2="588" y2="148" class="arrow-blue"/>
+
+  <!-- Step 2: Middle Layer - Host Orchestrator & 3 Execution Modes + Determinism -->
+  <rect x="40" y="234" width="1040" height="148" class="card-violet"/>
+  <rect x="56" y="248" width="132" height="22" class="badge-violet"/>
+  <text x="122" y="263" text-anchor="middle" class="badge-text">③ 传输无关宿主调度器</text>
+  <text x="200" y="264" class="h2">统一掌管沙盒生命周期、三形态部署与确定性回放</text>
+
+  <!-- Sub-box Left: 3 Execution Modes -->
+  <rect x="56" y="282" width="484" height="84" class="pill"/>
+  <text x="72" y="302" class="h3">三种运行形态（同一套协议无缝切换）</text>
+  <text x="72" y="322" class="body">• 本地工作线程：默认模式，在独立后台线程跑沙盒，不卡主进程</text>
+  <text x="72" y="340" class="body">• 同线程轻量版：零 Node 依赖便携入口，适合受限或轻量环境</text>
+  <text x="72" y="358" class="body">• 云端远程隔离：可部署到独立 Cloudflare Durable Object 远程执行</text>
+
+  <!-- Sub-box Right: Determinism & Guardrails -->
+  <rect x="560" y="282" width="504" height="84" class="pill"/>
+  <text x="576" y="302" class="h3">确定性时间胶囊（支撑崩溃重跑）与安全护栏</text>
+  <text x="576" y="322" class="body">• 虚拟时钟 + 固定随机种子 + 统一 UTC：每次重跑走完全相同路线</text>
+  <text x="576" y="340" class="body">• 严格按序号投递：不管网络谁先到，结果一律按编号顺序交给沙盒</text>
+  <text x="576" y="358" class="body">• 沙盒指纹校验 + 载荷安检：引擎变化可识别，非法数据绝不弄崩宿主</text>
+
+  <line x1="835" y1="204" x2="835" y2="232" class="arrow"/>
+
+  <!-- Step 3: Core Sandbox - QuickJS Wasm Glass Room -->
+  <rect x="40" y="414" width="1040" height="168" class="card-amber"/>
+  <rect x="56" y="428" width="144" height="22" class="badge-amber"/>
+  <text x="128" y="443" text-anchor="middle" class="badge-text">④ 零信任玻璃房沙盒</text>
+  <text x="212" y="444" class="h2">QuickJS WebAssembly 虚拟机（与宿主机物理隔绝）</text>
+
+  <rect x="56" y="464" width="236" height="102" class="pill"/>
+  <text x="70" y="485" class="h3">🔒 权限清零 + 原型冻结</text>
+  <text x="70" y="505" class="small">无磁盘、无网络、无环境变量</text>
+  <text x="70" y="523" class="small">开跑前冻结所有内置基础对象</text>
+  <text x="70" y="541" class="small">防止恶意脚本篡改运行规则</text>
+  <text x="70" y="558" class="small">允许脚本局部定义同名变量</text>
+
+  <rect x="308" y="464" width="236" height="102" class="pill"/>
+  <text x="322" y="485" class="h3">🔎 动态按需查货架</text>
+  <text x="322" y="505" class="small">脚本内可直接呼出目录搜索</text>
+  <text x="322" y="523" class="small">BM25 相关性排序精准找工具</text>
+  <text x="322" y="541" class="small">需要哪个才查哪个的详细参数</text>
+  <text x="322" y="558" class="small">省去提前灌入全部说明书</text>
+
+  <rect x="560" y="464" width="244" height="102" class="pill"/>
+  <text x="574" y="485" class="h3">🧭 宽容找名 + 迟到等车</text>
+  <text x="574" y="505" class="small">自动兼容大小写和标点小差错</text>
+  <text x="574" y="523" class="small">层级点号自动映射到扁平工具名</text>
+  <text x="574" y="541" class="small">遇正在连接的 MCP 工具组时</text>
+  <text x="574" y="558" class="small">原地耐心等待就绪，不直接报错</text>
+
+  <rect x="820" y="464" width="244" height="102" class="card-rose"/>
+  <text x="834" y="485" class="h3">🛑 防死循环 + 防爆内存</text>
+  <text x="834" y="505" class="small">纯算力死循环：计算预算一到</text>
+  <text x="834" y="523" class="small">立刻强制中断（含异步微任务）</text>
+  <text x="834" y="541" class="small">疯狂刷屏输出：超过 16M 字符</text>
+  <text x="834" y="558" class="small">或 10 万条记录立刻熔断报错</text>
+
+  <line x1="360" y1="382" x2="360" y2="412" class="arrow"/>
+  <line x1="760" y1="414" x2="760" y2="384" class="arrow-dashed"/>
+  <text x="772" y="403" class="small">工具调用请求 / 执行结果回传</text>
+
+  <!-- Step 4: Bottom Row - Real Tools & Clean Final Output -->
+  <rect x="40" y="616" width="500" height="114" class="card-emerald"/>
+  <rect x="56" y="630" width="124" height="22" class="badge-emerald"/>
+  <text x="118" y="645" text-anchor="middle" class="badge-text">⑤ 宿主代办真实工具</text>
+  <text x="192" y="646" class="h2">所有越界动作都必须过「安检门」</text>
+  <text x="56" y="672" class="body">• 沙盒本身无权碰真实世界，只能向宿主递交「帮我调用某工具」的申请</text>
+  <text x="56" y="692" class="body">• 宿主统一做参数校验、权限钩子审查，再执行文件 / Shell / MCP / 持久化工具</text>
+  <text x="56" y="712" class="body">• 执行结果再传回沙盒，供脚本继续循环、过滤或聚合</text>
+
+  <rect x="580" y="616" width="500" height="114" class="card"/>
+  <rect x="596" y="630" width="124" height="22" class="badge-emerald"/>
+  <text x="658" y="645" text-anchor="middle" class="badge-text">⑥ 精华打包回传</text>
+  <text x="732" y="646" class="h2">只把提纯后的结果交回给 AI 模型</text>
+  <text x="596" y="672" class="body">• 明确分区：多段文本输出自动编号，日志集中收纳在独立控制台块</text>
+  <text x="596" y="692" class="body">• 数值保真：特殊数值（如 NaN / 无穷大）原样输出，不误变成空值</text>
+  <text x="596" y="712" class="body">• 省钱提速：几百行原始中间数据留在沙盒消化，模型只看最终结论</text>
+
+  <line x1="290" y1="582" x2="290" y2="614" class="arrow-emerald"/>
+  <line x1="540" y1="673" x2="578" y2="673" class="arrow-emerald"/>
+</svg>
