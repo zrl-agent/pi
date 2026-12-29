@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 520" width="860" height="520" role="img" aria-label="packages/durable 持久化断点续跑与停靠唤醒循环图">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrow-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4F46E5"/>
+    </marker>
+    <style>
+      .title { font: 700 17px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif; fill: #0F172A; }
+      .node-title { font: 700 14px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif; fill: #0F172A; }
+      .node-sub { font: 400 12px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif; fill: #475569; }
+      .hub-title { font: 700 15px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif; fill: #FFFFFF; }
+      .hub-sub { font: 400 12px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif; fill: #E0E7FF; }
+      .edge-label { font: 600 11.5px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif; }
+    </style>
+  </defs>
+
+  <!-- Card Background -->
+  <rect x="8" y="8" width="844" height="504" rx="16" fill="#FAFBFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="430" y="38" text-anchor="middle" class="title">packages/durable：先落盘、再展示、可崩溃续跑、可零进程停靠等待</text>
+
+  <!-- Top: Input -->
+  <rect x="260" y="58" width="340" height="48" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.8"/>
+  <text x="430" y="87" text-anchor="middle" class="node-title">1. 提交任务 / 用户输入（Submission）</text>
+
+  <line x1="430" y1="106" x2="430" y2="132" stroke="#475569" stroke-width="2" marker-end="url(#arrow-slate)"/>
+
+  <!-- Atomic Commit Bar -->
+  <rect x="130" y="136" width="600" height="62" rx="12" fill="#4F46E5" stroke="#3730A3" stroke-width="2"/>
+  <text x="430" y="162" text-anchor="middle" class="hub-title">2. 单线原子提交（Atomic Commit）→ 持久化账本（SQLite / JSONL / 内存）</text>
+  <text x="430" y="184" text-anchor="middle" class="hub-sub">不可变记录（Entries）+ 结构化状态（Documents）+ 检查点（Checkpoints）同生共死</text>
+
+  <line x1="430" y1="198" x2="430" y2="226" stroke="#475569" stroke-width="2" marker-end="url(#arrow-slate)"/>
+
+  <!-- Task State Machine -->
+  <rect x="190" y="230" width="480" height="62" rx="10" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.8"/>
+  <text x="430" y="256" text-anchor="middle" class="node-title">3. 持久化任务状态机（pi.generation &amp; pi.tool）</text>
+  <text x="430" y="277" text-anchor="middle" class="node-sub">先提交执行意图，再调模型或工具；每步推进都写检查点</text>
+
+  <!-- Three Branches from Task State Machine -->
+  <!-- Left Branch: Crash Recovery -->
+  <path d="M 280 292 L 280 326 L 148 326 L 148 362" fill="none" stroke="#D97706" stroke-width="2" marker-end="url(#arrow-amber)"/>
+  <rect x="52" y="311" width="184" height="22" rx="11" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1"/>
+  <text x="144" y="326" text-anchor="middle" class="edge-label" fill="#B45309">情况 A：进程意外崩溃重启</text>
+
+  <rect x="28" y="366" width="240" height="114" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.8"/>
+  <text x="148" y="394" text-anchor="middle" class="node-title">崩溃自动续跑</text>
+  <text x="148" y="418" text-anchor="middle" class="node-sub">· 从最新检查点无缝恢复</text>
+  <text x="148" y="439" text-anchor="middle" class="node-sub">· 仅 replay:"safe" 工具自动重跑</text>
+  <text x="148" y="460" text-anchor="middle" class="node-sub">· 其他工具回报中断由 AI 决策</text>
+
+  <!-- Center Branch: Park & Wake -->
+  <line x1="430" y1="292" x2="430" y2="362" stroke="#4F46E5" stroke-width="2" marker-end="url(#arrow-indigo)"/>
+  <rect x="336" y="311" width="188" height="22" rx="11" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1"/>
+  <text x="430" y="326" text-anchor="middle" class="edge-label" fill="#4338CA">情况 B：需长时等待外部事件</text>
+
+  <rect x="310" y="366" width="240" height="114" rx="10" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.8"/>
+  <text x="430" y="394" text-anchor="middle" class="node-title">停靠休眠（Park）</text>
+  <text x="430" y="418" text-anchor="middle" class="node-sub">· 释放进程，零内存空转</text>
+  <text x="430" y="439" text-anchor="middle" class="node-sub">· 等待定时器（Timer）或</text>
+  <text x="430" y="460" text-anchor="middle" class="node-sub">  外部信号（Signal）/ 子任务</text>
+
+  <!-- Right Branch: Normal Complete -->
+  <path d="M 580 292 L 580 326 L 712 326 L 712 362" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <rect x="626" y="311" width="174" height="22" rx="11" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="713" y="326" text-anchor="middle" class="edge-label" fill="#047857">情况 C：本轮顺利完成</text>
+
+  <rect x="592" y="366" width="240" height="114" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1.8"/>
+  <text x="712" y="394" text-anchor="middle" class="node-title">落盘交卷 / 下一轮</text>
+  <text x="712" y="418" text-anchor="middle" class="node-sub">· 答案原子写入账本后才展示</text>
+  <text x="712" y="439" text-anchor="middle" class="node-sub">· 触发 wait() 完成通知</text>
+  <text x="712" y="460" text-anchor="middle" class="node-sub">· 随时可无损分叉（Fork）</text>
+
+  <!-- Wake Loop Back Arrow from Park to Commit -->
+  <path d="M 430 480 L 430 498 L 840 498 L 840 167 L 736 167" fill="none" stroke="#6366F1" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrow-indigo)"/>
+</svg>
