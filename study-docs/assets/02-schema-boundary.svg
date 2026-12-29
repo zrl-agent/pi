@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 320" width="860" height="320" role="img" aria-label="packages/schema 概率世界与确定性世界边界图解">
+  <defs>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4F46E5"/>
+    </marker>
+    <style>
+      .title { font: 700 17px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif; fill: #0F172A; }
+      .node-title { font: 700 15px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif; fill: #0F172A; }
+      .node-sub { font: 400 12px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif; fill: #475569; }
+      .hub-title { font: 700 15px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif; fill: #FFFFFF; }
+      .hub-sub { font: 400 12px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif; fill: #E0E7FF; }
+      .edge-label { font: 600 12px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif; }
+    </style>
+  </defs>
+
+  <!-- Card Background -->
+  <rect x="8" y="8" width="844" height="304" rx="16" fill="#FAFBFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="430" y="38" text-anchor="middle" class="title">packages/schema：连接“模糊的概率世界”与“严谨的确定性世界”的安检窗口</text>
+
+  <!-- Left Box: Probabilistic World -->
+  <rect x="28" y="84" width="224" height="120" rx="12" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2"/>
+  <text x="140" y="114" text-anchor="middle" class="node-title">模糊的概率世界</text>
+  <text x="140" y="140" text-anchor="middle" class="node-sub">大模型 AI / 外部插件</text>
+  <text x="140" y="164" text-anchor="middle" class="node-sub">灵活聪明，但输出随时</text>
+  <text x="140" y="182" text-anchor="middle" class="node-sub">可能带格式小毛病</text>
+
+  <!-- Center Box: packages/schema -->
+  <rect x="322" y="76" width="216" height="136" rx="14" fill="#4F46E5" stroke="#3730A3" stroke-width="2"/>
+  <text x="430" y="110" text-anchor="middle" class="hub-title">安检与翻译窗口</text>
+  <text x="430" y="135" text-anchor="middle" class="hub-title">packages/schema</text>
+  <text x="430" y="164" text-anchor="middle" class="hub-sub">定规矩 + 极速安检</text>
+  <text x="430" y="184" text-anchor="middle" class="hub-sub">+ 温和纠错 + 精准报错</text>
+
+  <!-- Right Box: Deterministic World -->
+  <rect x="608" y="84" width="224" height="120" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="2"/>
+  <text x="720" y="114" text-anchor="middle" class="node-title">严谨的确定性世界</text>
+  <text x="720" y="140" text-anchor="middle" class="node-sub">电脑文件 / 数据库 / 工具</text>
+  <text x="720" y="164" text-anchor="middle" class="node-sub">一丝不苟，错一个格式</text>
+  <text x="720" y="182" text-anchor="middle" class="node-sub">就会直接报错罢工</text>
+
+  <!-- Arrow Left -> Center -->
+  <line x1="252" y1="144" x2="316" y2="144" stroke="#D97706" stroke-width="2.2" marker-end="url(#arrow-amber)"/>
+  <text x="284" y="132" text-anchor="middle" class="edge-label" fill="#B45309">手写单子</text>
+
+  <!-- Arrow Center -> Right -->
+  <line x1="538" y1="144" x2="602" y2="144" stroke="#059669" stroke-width="2.2" marker-end="url(#arrow-green)"/>
+  <text x="570" y="114" text-anchor="middle" class="edge-label" fill="#047857">合格放行</text>
+  <text x="570" y="131" text-anchor="middle" class="edge-label" fill="#047857">小错修好</text>
+  <text x="570" y="166" text-anchor="middle" class="edge-label" fill="#DC2626">大错打回</text>
+
+  <!-- Return Arrow Right -> Left -->
+  <path d="M 720 204 L 720 264 L 140 264 L 140 210" fill="none" stroke="#4F46E5" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrow-indigo)"/>
+  <rect x="275" y="250" width="310" height="26" rx="13" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1"/>
+  <text x="430" y="267" text-anchor="middle" class="edge-label" fill="#4338CA">提前贴出标准填表模板（纯数据 JSON Schema）</text>
+</svg>
