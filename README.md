@@ -2,7 +2,9 @@
 
 > **📂 学习资料存放目录：`study-docs/`**
 >
-> 本分支所有系统化的学习笔记、源码逐行拆解、架构图解和阶段总结，统一存放在根目录下的 **[`study-docs/`](./study-docs/)** 文件夹中。后续每学完一个核心模块，都会在 `study-docs/` 下按序号沉淀对应文档。
+> 本分支所有系统化的学习笔记、源码拆解、架构图解和阶段总结，统一存放在根目录下的 **[`study-docs/`](./study-docs/)** 文件夹中。后续每学完一个核心模块，都会在 `study-docs/` 下按序号沉淀对应文档。
+>
+> **⚠️ 教学文档编写规范（必用 Skill）**：凡是要编写、改写或补充任何教学资料文档，**必须先读取并严格使用 [`study-docs/skills/study-doc-writer/SKILL.md`](./study-docs/skills/study-doc-writer/SKILL.md)**（第一性原理推导 + 零代码 0 基础可读 + 结尾费曼学习法总结）。
 
 ---
 
@@ -66,7 +68,7 @@ Pi 是一个基于 **TypeScript + Monorepo** 构建的 AI Agent 工具包与运�
    * 对应笔记：`study-docs/01-agent-loop.md`（待创建）
 3. **阶段 2：拆解 `packages/ai` 与 `packages/schema`**
    * 目标：理解统一 LLM 抽象层如何处理流式响应（Stream）、Tool 定义转换以及跨厂商适配。
-   * 对应笔记：`study-docs/02-llm-abstraction.md`（待创建）
+   * 对应笔记：[`study-docs/02-schema.md`](./study-docs/02-schema.md)（已完成）、`study-docs/02-llm-abstraction.md`（待创建）
 4. **阶段 3：深入 `packages/coding-agent`、`packages/env` 与 `packages/mcp`**
    * 目标：重点学习 **工具执行安全与超时控制**、**会话历史与上下文压缩（Compaction）**、**Extension / Skill 扩展机制** 以及 **MCP 集成**。
    * 对应笔记：`study-docs/03-coding-agent-and-extensions.md`（待创建）
@@ -78,11 +80,16 @@ Pi 是一个基于 **TypeScript + Monorepo** 构建的 AI Agent 工具包与运�
 
 ## 四、学习资料目录导航（`study-docs/`）
 
+* [`study-docs/skills/study-doc-writer/SKILL.md`](./study-docs/skills/study-doc-writer/SKILL.md) —— **教学资料编写 Skill（写教学文档必用）**。
 * [`study-docs/README.md`](./study-docs/README.md) —— 学习资料目录说明、文档命名规范与进度清单。
+* [`study-docs/00-modules-overview.md`](./study-docs/00-modules-overview.md) —— Pi 项目全模块全景介绍。
+* [`study-docs/00-branches-guide.md`](./study-docs/00-branches-guide.md) —— Pi 仓库全分支归类与用途说明。
+* [`study-docs/02-schema.md`](./study-docs/02-schema.md) —— `packages/schema` 第一性原理拆解（0 基础零代码版）。
 
 ---
 
 ## 五、本分支使用约定
 
 * **专枝专用**：所有学习笔记、源码中文注释和实验性修改仅提交到 `study` 分支，保持 `main` 分支干净以便随时同步上游 `earendil-works/pi`。
+* **写教学文档必用 Skill**：任何新增或改写 `study-docs/` 下的教学资料文档，都必须先遵循 [`study-docs/skills/study-doc-writer/SKILL.md`](./study-docs/skills/study-doc-writer/SKILL.md) 的规范执行。
 * **带着问题读源码**：每读一个模块前，先问三个问题——*它解决了什么痛点？输入输出数据结构是什么？如果用我熟悉的技术栈重写，核心接口该怎么设计？*
