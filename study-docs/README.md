@@ -15,6 +15,7 @@
 * [`01-agent-loop.md`](./01-agent-loop.md) —— **从第一性原理看懂 `packages/agent`（0 基础零代码版）**：用 5 条生活常识推导 6 文件极简循环引擎、并串行工具调度、中断协议不变量与流式代理设计，附非代码 SVG 图解与费曼总结。
 * [`02-schema.md`](./02-schema.md) —— **从第一性原理看懂 `packages/schema`（0 基础零代码版）**：遵循 `study-doc-writer` Skill 编写的首篇示范文档，用 5 条生活常识推导整个 Schema 引擎设计，附非代码 SVG 图解与费曼总结。
 * [`03-coding-agent-and-extensions.md`](./03-coding-agent-and-extensions.md) —— **从第一性原理看懂 `packages/coding-agent`（0 基础零代码版）**：用 5 条生活常识推导四层扩展机制、树形会话与分支摘要、智能上下文压缩、项目信任闸门与四种驱动模式，附非代码 SVG 图解与费曼总结。
+* [`04-env.md`](./04-env.md) —— **从第一性原理看懂 `packages/env`（0 基础零代码版）**：用 5 条生活常识推导 TS 传令官 + 单文件 Rust 守护进程架构、进程树全清与原子暂存写、Windows ConPTY 与断线不死终端、流式代理与三大系统差异抹平，附非代码 SVG 图解与费曼总结。
 * [`05-chord.md`](./05-chord.md) —— **从第一性原理看懂 `packages/chord`（0 基础零代码版）**：用 5 条生活常识推导跨进程对象运行时、契约与活引用、Facet 多面体分片、增量差分同步、身份印章隔离与逐宿主热重载，附非代码 SVG 图解与费曼总结。
 * [`05-durable.md`](./05-durable.md) —— **从第一性原理看懂 `packages/durable`（0 基础零代码版）**：用 5 条生活常识推导单行原子账本、任务检查点状态机、先记账再执行与 `replay: "safe"` 防重放、零进程停放（Park/Signal/Timer）与无损分叉/虚拟时钟，附非代码 SVG 图解与费曼总结。
 * [`05-codemode.md`](./05-codemode.md) —— **从第一性原理看懂 `packages/codemode`（0 基础零代码版）**：用 5 条生活常识推导 QuickJS Wasm 零信任沙盒、三形态运行解耦、BM25 按需工具发现、宽容找名与迟到命名空间等待、以及确定性时间胶囊重放，附非代码 SVG 图解与费曼总结。
@@ -32,7 +33,8 @@
 * `02-schema.md`：`packages/schema` 校验引擎第一性原理拆解
 * `02-llm-abstraction.md`：`packages/ai` 统一模型层与流式 Tool Calling 解析
 * `03-coding-agent-and-extensions.md`：`packages/coding-agent` 上下文压缩、会话管理与扩展机制第一性原理拆解
-* `04-env-and-mcp.md`：`packages/env` 工具执行底座与 `packages/mcp` 协议接入
+* `04-env.md`：`packages/env` 跨平台执行底座与 Rust 守护进程第一性原理拆解
+* `04-mcp.md`：`packages/mcp` 协议接入层拆解
 * `05-chord.md`：`packages/chord` 跨进程对象运行时与插件热重载第一性原理拆解
 * `05-durable.md`：`packages/durable` 持久化长时会话与任务运行时第一性原理拆解
 * `05-codemode.md`：`packages/codemode` 沙盒化代码编排与确定性重放第一性原理拆解
@@ -50,7 +52,8 @@
 - [x] 阶段 2（上）：`packages/schema` 第一性原理拆解（`02-schema.md`）
 - [ ] 阶段 2（下）：`packages/ai` 统一模型层解析
 - [x] 阶段 3（上）：`packages/coding-agent` 第一性原理拆解（`03-coding-agent-and-extensions.md`）
-- [ ] 阶段 3（下）：`packages/env`、`packages/mcp` 拆解
+- [x] 阶段 3（中）：`packages/env` 第一性原理拆解（`04-env.md`）
+- [ ] 阶段 3（下）：`packages/mcp` 拆解
 - [x] 阶段 4（进阶）：`packages/chord` 第一性原理拆解（`05-chord.md`）
 - [x] 阶段 4（进阶）：`packages/durable` 第一性原理拆解（`05-durable.md`）
 - [x] 阶段 4（进阶）：`packages/codemode` 第一性原理拆解（`05-codemode.md`）

@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 760" width="1120" height="760">
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 22px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 13px; fill: #475569; }
+      .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; rx: 14; ry: 14; }
+      .card-blue { fill: #eff6ff; stroke: #3b82f6; stroke-width: 2; rx: 14; ry: 14; }
+      .card-amber { fill: #fffbeb; stroke: #f59e0b; stroke-width: 2; rx: 14; ry: 14; }
+      .card-emerald { fill: #ecfdf5; stroke: #10b981; stroke-width: 2; rx: 14; ry: 14; }
+      .card-violet { fill: #f5f3ff; stroke: #8b5cf6; stroke-width: 2; rx: 14; ry: 14; }
+      .pill { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.2; rx: 8; ry: 8; }
+      .h2 { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 15px; font-weight: 700; fill: #0f172a; }
+      .h3 { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 13px; font-weight: 700; fill: #1e293b; }
+      .body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 12px; fill: #334155; }
+      .small { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 11px; fill: #64748b; }
+      .badge-blue { fill: #2563eb; rx: 6; ry: 6; }
+      .badge-amber { fill: #d97706; rx: 6; ry: 6; }
+      .badge-emerald { fill: #059669; rx: 6; ry: 6; }
+      .badge-violet { fill: #7c3aed; rx: 6; ry: 6; }
+      .badge-text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 11px; font-weight: 700; fill: #ffffff; }
+      .arrow { stroke: #475569; stroke-width: 2; fill: none; marker-end: url(#arrowhead); }
+      .arrow-blue { stroke: #2563eb; stroke-width: 2; fill: none; marker-end: url(#arrowhead-blue); }
+      .arrow-emerald { stroke: #059669; stroke-width: 2; fill: none; marker-end: url(#arrowhead-emerald); }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#475569"/>
+    </marker>
+    <marker id="arrowhead-blue" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#2563eb"/>
+    </marker>
+    <marker id="arrowhead-emerald" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="760" class="bg"/>
+
+  <!-- Header -->
+  <text x="40" y="44" class="title">packages/env 跨平台执行底座全景图（0 基础非代码版）</text>
+  <text x="40" y="68" class="subtitle">核心思路：AI 侧只跟统一的「传令官」对话，真正干重活的是目标机器上那个单文件 Rust 常驻管家（pi-env），把三大系统的脾气全藏在幕后</text>
+
+  <!-- Step 1: TS Commander Layer -->
+  <rect x="40" y="92" width="1040" height="106" class="card-blue"/>
+  <rect x="56" y="106" width="144" height="22" class="badge-blue"/>
+  <text x="128" y="121" text-anchor="middle" class="badge-text">① 统一传令官 (TS 客户端)</text>
+  <text x="212" y="122" class="h2">不管目标机器在本地还是千里之外，上层只用同一套干净指令</text>
+  <text x="56" y="148" class="body">• 连接方式通吃：本机管道直连、SSH 自动部署与隧道、以及云端 Agent 中继（Windows 下自动隐藏黑框弹窗）</text>
+  <text x="56" y="168" class="body">• 混合按需模式：可在纯 Node / 仅列表 / 仅命令（Windows 默认，防孤儿进程）/ 全托管 Rust 管家 4 档间自由切换</text>
+  <text x="56" y="188" class="body">• 统一路径契约：抹平 macOS / Linux / Windows 目录差异，统一数据、上传、工具和运行文件夹位置</text>
+
+  <!-- Arrow down to Framed Pipe -->
+  <line x1="560" y1="198" x2="560" y2="232" class="arrow-blue"/>
+  <text x="574" y="219" class="small">一根多路复用二进制帧管道（frame.rs）· 同时跑命令、传文件、开终端、转网络</text>
+
+  <!-- Step 2: Single-File Rust Daemon -->
+  <rect x="40" y="234" width="1040" height="218" class="card-violet"/>
+  <rect x="56" y="248" width="166" height="22" class="badge-violet"/>
+  <text x="139" y="263" text-anchor="middle" class="badge-text">② 单文件 Rust 管家 (pi-env)</text>
+  <text x="234" y="264" class="h2">零 Node.js 依赖，直接住进目标机器里干脏活累活</text>
+
+  <!-- Sub-card 1 -->
+  <rect x="56" y="284" width="236" height="152" class="pill"/>
+  <text x="70" y="306" class="h3">⚔️ 斩草除根执行器</text>
+  <text x="70" y="328" class="body">• 每次执行放进独立进程</text>
+  <text x="70" y="345" class="body">  组 / Windows 作业对象</text>
+  <text x="70" y="365" class="body">• 超时或取消一键全清，</text>
+  <text x="70" y="382" class="body">  绝不留孤儿进程占管道</text>
+  <text x="70" y="402" class="body">• 启动即计时，超时后也</text>
+  <text x="70" y="419" class="body">  保留真实退出码与耗时</text>
+
+  <!-- Sub-card 2 -->
+  <rect x="308" y="284" width="236" height="152" class="pill"/>
+  <text x="322" y="306" class="h3">📦 防截断原子暂存写</text>
+  <text x="322" y="328" class="body">• 大文件（&gt; 512 KiB）</text>
+  <text x="322" y="345" class="body">  先分块写进临时暂存区</text>
+  <text x="322" y="365" class="body">• 确认最后一个字节到齐</text>
+  <text x="322" y="382" class="body">  才正式落盘替换原文件</text>
+  <text x="322" y="402" class="body">• 中途断网或取消，绝不</text>
+  <text x="322" y="419" class="body">  把原文件掏空或写半截</text>
+
+  <!-- Sub-card 3 -->
+  <rect x="560" y="284" width="244" height="152" class="pill"/>
+  <text x="574" y="306" class="h3">⚡ 极速文件与监听</text>
+  <text x="574" y="328" class="body">• 万级文件目录清单列出</text>
+  <text x="574" y="345" class="body">  稳定在 0.2 秒以内</text>
+  <text x="574" y="365" class="body">• 内置代码搜索与实时</text>
+  <text x="574" y="382" class="body">  目录变动监听</text>
+  <text x="574" y="402" class="body">• 统一处理符号链接、编</text>
+  <text x="574" y="419" class="body">  码与跨平台权限细节</text>
+
+  <!-- Sub-card 4 -->
+  <rect x="820" y="284" width="244" height="152" class="pill"/>
+  <text x="834" y="306" class="h3">🌐 代理与远程中继</text>
+  <text x="834" y="328" class="body">• 流式 HTTP 代理带背压</text>
+  <text x="834" y="345" class="body">  额度控制与干净取消</text>
+  <text x="834" y="365" class="body">• 远程常驻服务支持 OAuth</text>
+  <text x="834" y="382" class="body">  登录、端口转发与 WebSocket</text>
+  <text x="834" y="402" class="body">• macOS 借壳 App 启动，</text>
+  <text x="834" y="419" class="body">  无缝继承系统隐私授权</text>
+
+  <!-- Arrows down to Kept Terminals -->
+  <line x1="310" y1="452" x2="310" y2="484" class="arrow"/>
+  <line x1="810" y1="452" x2="810" y2="484" class="arrow"/>
+
+  <!-- Step 3: Cross-Platform Terminals & Kept Holder -->
+  <rect x="40" y="486" width="540" height="130" class="card-amber"/>
+  <rect x="56" y="500" width="166" height="22" class="badge-amber"/>
+  <text x="139" y="515" text-anchor="middle" class="badge-text">③ 断线不死终端 (kept/)</text>
+  <text x="234" y="516" class="h2">独立守护「替身」接住运行中终端</text>
+  <text x="56" y="542" class="body">• 每个持久终端由独立的 pi-env hold 进程托管，自带环形输出缓存</text>
+  <text x="56" y="562" class="body">• 就算客户端关机、SSH 断网或服务重启，里面的程序照样继续跑</text>
+  <text x="56" y="582" class="body">• 下次重连自动回放刚才漏看的输出，无缝接上键盘输入</text>
+  <text x="56" y="602" class="small">安全隔离：Unix 用 0700 私有套接字（过长自动切用户临时目录），Windows 用仅限本用户的命名管道</text>
+
+  <rect x="600" y="486" width="480" height="130" class="card-emerald"/>
+  <rect x="616" y="500" width="166" height="22" class="badge-emerald"/>
+  <text x="699" y="515" text-anchor="middle" class="badge-text">④ 原汁原味终端 (pty/)</text>
+  <text x="794" y="516" class="h2">Unix 与 Windows 同一套体验</text>
+  <text x="616" y="542" class="body">• Unix 直接走原生伪终端；Windows 自带微软签名 ConPTY 组件</text>
+  <text x="616" y="562" class="body">• 抛弃老旧 conhost 重绘，颜色、链接和长行控制符原样透传不乱码</text>
+  <text x="616" y="582" class="body">• 构建时锁定 SHA-256 校验，首次开终端自动解压到工具目录</text>
+  <text x="616" y="602" class="small">同一套 os 分层模式（unix.rs / windows.rs）贯穿 sys/、pty/、kept/ 三大底座</text>
+
+  <!-- Step 4: Bottom Outcomes -->
+  <line x1="560" y1="616" x2="560" y2="644" class="arrow-emerald"/>
+
+  <rect x="40" y="646" width="1040" height="84" class="card"/>
+  <rect x="56" y="660" width="136" height="22" class="badge-blue"/>
+  <text x="124" y="675" text-anchor="middle" class="badge-text">⑤ 最终交付给上层</text>
+  <text x="204" y="676" class="h2">像操作自家电脑一样，稳、快、干净地操控全世界任何一台机器</text>
+  <text x="56" y="704" class="body">无论目标机是本地 Mac、办公 Windows 笔记本、无 Node.js 的 Linux 远程服务器，还是 Radius 纳管机，上层 Agent 拿到的都是统一的文件、搜索、命令、终端与网络体验。</text>
+</svg>
