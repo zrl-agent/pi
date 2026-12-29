@@ -16,6 +16,7 @@
 * [`02-schema.md`](./02-schema.md) —— **从第一性原理看懂 `packages/schema`（0 基础零代码版）**：遵循 `study-doc-writer` Skill 编写的首篇示范文档，用 5 条生活常识推导整个 Schema 引擎设计，附非代码 SVG 图解与费曼总结。
 * [`03-coding-agent-and-extensions.md`](./03-coding-agent-and-extensions.md) —— **从第一性原理看懂 `packages/coding-agent`（0 基础零代码版）**：用 5 条生活常识推导四层扩展机制、树形会话与分支摘要、智能上下文压缩、项目信任闸门与四种驱动模式，附非代码 SVG 图解与费曼总结。
 * [`05-chord.md`](./05-chord.md) —— **从第一性原理看懂 `packages/chord`（0 基础零代码版）**：用 5 条生活常识推导跨进程对象运行时、契约与活引用、Facet 多面体分片、增量差分同步、身份印章隔离与逐宿主热重载，附非代码 SVG 图解与费曼总结。
+* [`05-durable.md`](./05-durable.md) —— **从第一性原理看懂 `packages/durable`（0 基础零代码版）**：用 5 条生活常识推导单行原子账本、任务检查点状态机、先记账再执行与 `replay: "safe"` 防重放、零进程停放（Park/Signal/Timer）与无损分叉/虚拟时钟，附非代码 SVG 图解与费曼总结。
 
 ## 文档命名规范
 
@@ -30,7 +31,8 @@
 * `03-coding-agent-and-extensions.md`：`packages/coding-agent` 上下文压缩、会话管理与扩展机制第一性原理拆解
 * `04-env-and-mcp.md`：`packages/env` 工具执行底座与 `packages/mcp` 协议接入
 * `05-chord.md`：`packages/chord` 跨进程对象运行时与插件热重载第一性原理拆解
-* `05-advanced-topics.md`：`durable`、`codemode`、`telemetry`、`evals` 等进阶模块笔记
+* `05-durable.md`：`packages/durable` 持久化长时会话与任务运行时第一性原理拆解
+* `05-advanced-topics.md`：`codemode`、`telemetry`、`evals` 等进阶模块笔记
 
 ## 当前学习进度
 
@@ -38,7 +40,6 @@
 - [x] 重置 `study` 分支 `README.md` 为教学总纲
 - [x] 整理全项目模块全景文档（`00-modules-overview.md`）
 - [x] 整理全仓库分支归类说明（`00-branches-guide.md`）
-- [x] 沉淀教学资料编写 Skill（`skills/study-doc-writer/SKILL.md`）
 - [ ] 阶段 0：Monorepo 结构与本地运行验证
 - [x] 阶段 1：`packages/agent` 第一性原理拆解（`01-agent-loop.md`）
 - [x] 阶段 2（上）：`packages/schema` 第一性原理拆解（`02-schema.md`）
@@ -46,4 +47,5 @@
 - [x] 阶段 3（上）：`packages/coding-agent` 第一性原理拆解（`03-coding-agent-and-extensions.md`）
 - [ ] 阶段 3（下）：`packages/env`、`packages/mcp` 拆解
 - [x] 阶段 4（进阶）：`packages/chord` 第一性原理拆解（`05-chord.md`）
-- [ ] 阶段 4（进阶）：`durable`、`codemode`、`telemetry`、`evals` 选修与总结
+- [x] 阶段 4（进阶）：`packages/durable` 第一性原理拆解（`05-durable.md`）
+- [ ] 阶段 4（进阶）：`codemode`、`telemetry`、`evals` 选修与总结
