@@ -28,6 +28,10 @@ flowchart TD
     G --> B
 ```
 
+> **非代码可视化图解**（无需支持 Mermaid 渲染即可直接浏览）：
+
+![packages/agent 核心工作循环（非代码可视化图解）](./assets/01-agent-loop-flow.svg)
+
 ---
 
 ## 二、从 5 条朴素常识，推导出整个 `packages/agent` 的设计
