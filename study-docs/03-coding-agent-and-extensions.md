@@ -27,6 +27,10 @@ flowchart TD
     S --> E["四层改装接口（Extensions / Skills / Templates / Themes）"]
 ```
 
+> **非代码可视化图解**（无需支持 Mermaid 渲染即可直接浏览）：
+
+![packages/coding-agent 整车架构全景（非代码可视化图解）](./assets/03-coding-agent-arch.svg)
+
 ---
 
 ## 二、从 5 条朴素常识，推导出整个 `packages/coding-agent` 的设计
