@@ -57,6 +57,10 @@ graph TD
     end
 ```
 
+> **非代码可视化图解**（无需支持 Mermaid 渲染即可直接浏览）：
+
+![Pi 项目五层整体架构全景（非代码可视化图解）](./assets/00-modules-overview-arch.svg)
+
 ---
 
 ## 二、全模块速查总表
