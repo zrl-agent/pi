@@ -4,7 +4,7 @@
 >
 > 本分支所有系统化的学习笔记、源码拆解、架构图解和阶段总结，统一存放在根目录下的 **[`study-docs/`](./study-docs/)** 文件夹中。后续每学完一个核心模块，都会在 `study-docs/` 下按序号沉淀对应文档。
 >
-> **⚠️ 教学文档编写规范（必用 Skill）**：凡是要编写、改写或补充任何教学资料文档，**必须先读取并严格使用 [`study-docs/skills/study-doc-writer/SKILL.md`](./study-docs/skills/study-doc-writer/SKILL.md)**（第一性原理推导 + 零代码 0 基础可读 + 结尾费曼学习法总结）。
+> **⚠️ 教学文档编写规范（必用 Skill）**：凡是要编写、改写或补充任何教学资料文档，**必须先读取并严格使用 [`study-docs/skills/study-doc-writer/SKILL.md`](./study-docs/skills/study-doc-writer/SKILL.md)**（第一性原理推导 + 零代码 0 基础可读 + 双轨图解 + 结尾费曼学习法总结）。
 
 ---
 
@@ -73,8 +73,8 @@ Pi 是一个基于 **TypeScript + Monorepo** 构建的 AI Agent 工具包与运�
    * 目标：重点学习 **工具执行安全与超时控制**、**会话历史与上下文压缩（Compaction）**、**Extension / Skill 扩展机制** 以及 **MCP 集成**。
    * 对应笔记：[`study-docs/03-coding-agent-and-extensions.md`](./study-docs/03-coding-agent-and-extensions.md)（已完成）、`study-docs/04-env-and-mcp.md`（待创建）
 5. **阶段 4：进阶专题（按需选修）**
-   * 目标：研究 `packages/durable`（长时状态持久化）、`packages/telemetry`（可观测链路）以及 `packages/evals`（Agent 评测）。
-   * 对应笔记：`study-docs/04-advanced-topics.md`（待创建）
+   * 目标：研究 `packages/chord`（跨进程对象运行时与插件热重载）、`packages/durable`（长时状态持久化）、`packages/telemetry`（可观测链路）以及 `packages/evals`（Agent 评测）。
+   * 对应笔记：[`study-docs/05-chord.md`](./study-docs/05-chord.md)（已完成）、`study-docs/05-advanced-topics.md`（待创建）
 
 ---
 
@@ -87,6 +87,7 @@ Pi 是一个基于 **TypeScript + Monorepo** 构建的 AI Agent 工具包与运�
 * [`study-docs/01-agent-loop.md`](./study-docs/01-agent-loop.md) —— `packages/agent` 第一性原理拆解（0 基础零代码版）。
 * [`study-docs/02-schema.md`](./study-docs/02-schema.md) —— `packages/schema` 第一性原理拆解（0 基础零代码版）。
 * [`study-docs/03-coding-agent-and-extensions.md`](./study-docs/03-coding-agent-and-extensions.md) —— `packages/coding-agent` 第一性原理拆解（0 基础零代码版）。
+* [`study-docs/05-chord.md`](./study-docs/05-chord.md) —— `packages/chord` 第一性原理拆解（0 基础零代码版）。
 
 ---
 
