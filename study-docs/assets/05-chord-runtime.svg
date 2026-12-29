@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 500" width="860" height="500" role="img" aria-label="packages/chord 跨进程对象运行时架构图">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4F46E5"/>
+    </marker>
+    <style>
+      .title { font: 700 17px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif; fill: #0F172A; }
+      .tag { font: 600 12px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif; fill: #64748B; }
+      .node-title { font: 700 14px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif; fill: #0F172A; }
+      .node-sub { font: 400 12px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif; fill: #475569; }
+      .hub-title { font: 700 15px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif; fill: #FFFFFF; }
+      .hub-sub { font: 400 12px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif; fill: #E0E7FF; }
+      .edge-label { font: 600 11.5px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif; fill: #4338CA; }
+    </style>
+  </defs>
+
+  <!-- Card Background -->
+  <rect x="8" y="8" width="844" height="484" rx="16" fill="#FAFBFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="430" y="38" text-anchor="middle" class="title">packages/chord 跨进程对象运行时全景（同一套“活遥控器”贯通多端）</text>
+
+  <!-- Top Row: Client Surfaces -->
+  <text x="430" y="62" text-anchor="middle" class="tag">客户端交互界面（通过 WebSocket Link 连接，只拿活引用 Reference）</text>
+
+  <rect x="70" y="74" width="320" height="62" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.8"/>
+  <text x="230" y="100" text-anchor="middle" class="node-title">浏览器标签页（Web / React）</text>
+  <text x="230" y="120" text-anchor="middle" class="node-sub">加载 web 分片（Facet），实时接收 Delta 补丁</text>
+
+  <rect x="470" y="74" width="320" height="62" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.8"/>
+  <text x="630" y="100" text-anchor="middle" class="node-title">终端客户端（TUI Surface）</text>
+  <text x="630" y="120" text-anchor="middle" class="node-sub">加载沙箱化 tui 分片，共享同一套实时状态</text>
+
+  <!-- Bidirectional Links Top <-> Hub -->
+  <path d="M 230 136 L 230 186" fill="none" stroke="#4F46E5" stroke-width="2" marker-start="url(#arrow-indigo)" marker-end="url(#arrow-indigo)"/>
+  <path d="M 630 136 L 630 186" fill="none" stroke="#4F46E5" stroke-width="2" marker-start="url(#arrow-indigo)" marker-end="url(#arrow-indigo)"/>
+  <rect x="278" y="150" width="304" height="24" rx="12" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1"/>
+  <text x="430" y="166" text-anchor="middle" class="edge-label">Link 链路（自动盖 Principal 身份章 + 流控窗口）</text>
+
+  <!-- Center Hub: Server Host -->
+  <rect x="60" y="192" width="740" height="84" rx="12" fill="#4F46E5" stroke="#3730A3" stroke-width="2"/>
+  <text x="430" y="220" text-anchor="middle" class="hub-title">服务端主宿主（Server Host）</text>
+  <text x="430" y="242" text-anchor="middle" class="hub-sub">契约注册（Contracts） · 权限准入（Admission） · 插件逐宿主热重载（Hot Reload）</text>
+  <text x="430" y="261" text-anchor="middle" class="hub-sub">长时后台任务（Jobs） · 派生计算（Derives） · 增量差分推送（Delta &amp; Watch）</text>
+
+  <!-- Arrows Hub -> Bottom Row -->
+  <path d="M 230 276 L 230 336" fill="none" stroke="#475569" stroke-width="2" marker-start="url(#arrow-slate)" marker-end="url(#arrow-slate)"/>
+  <rect x="116" y="294" width="228" height="24" rx="12" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="230" y="310" text-anchor="middle" class="edge-label" fill="#047857">事务写入 &amp; 实时查询（Live Query）</text>
+
+  <path d="M 630 276 L 630 336" fill="none" stroke="#475569" stroke-width="2" marker-start="url(#arrow-slate)" marker-end="url(#arrow-slate)"/>
+  <rect x="506" y="294" width="248" height="24" rx="12" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1"/>
+  <text x="630" y="310" text-anchor="middle" class="edge-label" fill="#B45309">Unix IPC Link（按需启动 / 空闲回收）</text>
+
+  <!-- Bottom Left: Store & Documents -->
+  <rect x="50" y="342" width="356" height="122" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="2"/>
+  <text x="228" y="372" text-anchor="middle" class="node-title">持久化文档与数据仓库（Documents &amp; Store）</text>
+  <text x="228" y="398" text-anchor="middle" class="node-sub">· 命名 JSON 文档按事务原子落盘（SQLite 后端）</text>
+  <text x="228" y="420" text-anchor="middle" class="node-sub">· 表格（Tables）与有序窗口列表（Ordered Lists）</text>
+  <text x="228" y="442" text-anchor="middle" class="node-sub">· 变更自动触发订阅方差分同步</text>
+
+  <!-- Bottom Right: Isolated Worker Hosts -->
+  <rect x="454" y="342" width="356" height="122" rx="12" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2"/>
+  <text x="632" y="372" text-anchor="middle" class="node-title">隔离工作进程群（Worker Hosts）</text>
+  <text x="632" y="398" text-anchor="middle" class="node-sub">· 每个会话/地址独立进程，仅加载 worker 分片</text>
+  <text x="632" y="420" text-anchor="middle" class="node-sub">· 单个 Worker 崩溃不拖垮主服务和其他用户</text>
+  <text x="632" y="442" text-anchor="middle" class="node-sub">· 热重载时逐宿主平滑切换代码，保留连接与数据</text>
+</svg>
