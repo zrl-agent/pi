@@ -64,8 +64,8 @@ Pi 是一个基于 **TypeScript + Monorepo** 构建的 AI Agent 工具包与运�
    * 目标：搞清楚 `package.json` 的 Workspace 组织方式、构建与测试命令（`vitest` / `biome`），能在本地跑通基础单测。
    * 对应笔记：`study-docs/00-roadmap-and-setup.md`（待创建）
 2. **阶段 1：吃透 `packages/agent`（核心中的核心）**
-   * 目标：逐行拆解 Agent Loop 的主循环、消息状态管理、工具调度与中断/错误处理机制。
-   * 对应笔记：`study-docs/01-agent-loop.md`（待创建）
+   * 目标：拆解 Agent Loop 的主循环、消息状态管理、工具调度与中断/错误处理机制。
+   * 对应笔记：[`study-docs/01-agent-loop.md`](./study-docs/01-agent-loop.md)（已完成）
 3. **阶段 2：拆解 `packages/ai` 与 `packages/schema`**
    * 目标：理解统一 LLM 抽象层如何处理流式响应（Stream）、Tool 定义转换以及跨厂商适配。
    * 对应笔记：[`study-docs/02-schema.md`](./study-docs/02-schema.md)（已完成）、`study-docs/02-llm-abstraction.md`（待创建）
@@ -84,6 +84,7 @@ Pi 是一个基于 **TypeScript + Monorepo** 构建的 AI Agent 工具包与运�
 * [`study-docs/README.md`](./study-docs/README.md) —— 学习资料目录说明、文档命名规范与进度清单。
 * [`study-docs/00-modules-overview.md`](./study-docs/00-modules-overview.md) —— Pi 项目全模块全景介绍。
 * [`study-docs/00-branches-guide.md`](./study-docs/00-branches-guide.md) —— Pi 仓库全分支归类与用途说明。
+* [`study-docs/01-agent-loop.md`](./study-docs/01-agent-loop.md) —— `packages/agent` 第一性原理拆解（0 基础零代码版）。
 * [`study-docs/02-schema.md`](./study-docs/02-schema.md) —— `packages/schema` 第一性原理拆解（0 基础零代码版）。
 
 ---
