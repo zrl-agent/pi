@@ -71,7 +71,7 @@ Pi 是一个基于 **TypeScript + Monorepo** 构建的 AI Agent 工具包与运�
    * 对应笔记：[`study-docs/02-schema.md`](./study-docs/02-schema.md)（已完成）、`study-docs/02-llm-abstraction.md`（待创建）
 4. **阶段 3：深入 `packages/coding-agent`、`packages/env` 与 `packages/mcp`**
    * 目标：重点学习 **工具执行安全与超时控制**、**会话历史与上下文压缩（Compaction）**、**Extension / Skill 扩展机制** 以及 **MCP 集成**。
-   * 对应笔记：`study-docs/03-coding-agent-and-extensions.md`（待创建）
+   * 对应笔记：[`study-docs/03-coding-agent-and-extensions.md`](./study-docs/03-coding-agent-and-extensions.md)（已完成）、`study-docs/04-env-and-mcp.md`（待创建）
 5. **阶段 4：进阶专题（按需选修）**
    * 目标：研究 `packages/durable`（长时状态持久化）、`packages/telemetry`（可观测链路）以及 `packages/evals`（Agent 评测）。
    * 对应笔记：`study-docs/04-advanced-topics.md`（待创建）
@@ -86,6 +86,7 @@ Pi 是一个基于 **TypeScript + Monorepo** 构建的 AI Agent 工具包与运�
 * [`study-docs/00-branches-guide.md`](./study-docs/00-branches-guide.md) —— Pi 仓库全分支归类与用途说明。
 * [`study-docs/01-agent-loop.md`](./study-docs/01-agent-loop.md) —— `packages/agent` 第一性原理拆解（0 基础零代码版）。
 * [`study-docs/02-schema.md`](./study-docs/02-schema.md) —— `packages/schema` 第一性原理拆解（0 基础零代码版）。
+* [`study-docs/03-coding-agent-and-extensions.md`](./study-docs/03-coding-agent-and-extensions.md) —— `packages/coding-agent` 第一性原理拆解（0 基础零代码版）。
 
 ---
 
