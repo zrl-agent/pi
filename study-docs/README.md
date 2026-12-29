@@ -14,6 +14,7 @@
 * [`00-branches-guide.md`](./00-branches-guide.md) —— **Pi 仓库全分支归类与用途说明**：将仓库全部 202 个分支归纳为 11 大类，逐一说明各分支的目标、功能或修复内容。
 * [`01-agent-loop.md`](./01-agent-loop.md) —— **从第一性原理看懂 `packages/agent`（0 基础零代码版）**：遵循 `study-doc-writer` Skill 编写，用 5 条生活常识推导 6 文件极简循环引擎、并串行工具调度、中断协议不变量与流式代理设计，并以费曼学习法收束。
 * [`02-schema.md`](./02-schema.md) —— **从第一性原理看懂 `packages/schema`（0 基础零代码版）**：遵循 `study-doc-writer` Skill 编写的首篇示范文档，用 5 条生活常识推导整个 Schema 引擎设计，并以费曼学习法收束。
+* [`03-coding-agent-and-extensions.md`](./03-coding-agent-and-extensions.md) —— **从第一性原理看懂 `packages/coding-agent`（0 基础零代码版）**：遵循 `study-doc-writer` Skill 编写，用 5 条生活常识推导四层扩展机制、树形会话与分支摘要、智能上下文压缩、项目信任闸门与四种驱动模式，并以费曼学习法收束。
 
 ## 文档命名规范
 
@@ -25,7 +26,7 @@
 * `01-agent-loop.md`：`packages/agent` 核心循环与状态流转第一性原理拆解
 * `02-schema.md`：`packages/schema` 校验引擎第一性原理拆解
 * `02-llm-abstraction.md`：`packages/ai` 统一模型层与流式 Tool Calling 解析
-* `03-coding-agent-and-extensions.md`：`packages/coding-agent` 上下文压缩、会话管理与扩展机制
+* `03-coding-agent-and-extensions.md`：`packages/coding-agent` 上下文压缩、会话管理与扩展机制第一性原理拆解
 * `04-env-and-mcp.md`：`packages/env` 工具执行底座与 `packages/mcp` 协议接入
 * `05-advanced-topics.md`：`durable`、`telemetry`、`evals` 等进阶模块笔记
 
@@ -40,5 +41,6 @@
 - [x] 阶段 1：`packages/agent` 第一性原理拆解（`01-agent-loop.md`）
 - [x] 阶段 2（上）：`packages/schema` 第一性原理拆解（`02-schema.md`）
 - [ ] 阶段 2（下）：`packages/ai` 统一模型层解析
-- [ ] 阶段 3：`packages/coding-agent`、`env`、`mcp` 拆解
+- [x] 阶段 3（上）：`packages/coding-agent` 第一性原理拆解（`03-coding-agent-and-extensions.md`）
+- [ ] 阶段 3（下）：`packages/env`、`packages/mcp` 拆解
 - [ ] 阶段 4：进阶模块选修与总结
