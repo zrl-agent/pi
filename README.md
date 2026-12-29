@@ -72,9 +72,9 @@ Pi 是一个基于 **TypeScript + Monorepo** 构建的 AI Agent 工具包与运�
 4. **阶段 3：深入 `packages/coding-agent`、`packages/env` 与 `packages/mcp`**
    * 目标：重点学习 **工具执行安全与超时控制**、**会话历史与上下文压缩（Compaction）**、**Extension / Skill 扩展机制** 以及 **MCP 集成**。
    * 对应笔记：[`study-docs/03-coding-agent-and-extensions.md`](./study-docs/03-coding-agent-and-extensions.md)（已完成）、`study-docs/04-env-and-mcp.md`（待创建）
-5. **阶段 4：进阶专题（按需选修）**
-   * 目标：研究 `packages/chord`（跨进程对象运行时与插件热重载）、`packages/durable`（长时状态持久化）、`packages/codemode`（沙盒化代码编排与确定性重放）、`packages/evals`（Agent 评测与千工具对照实验室）以及 `packages/telemetry`（可观测链路）。
-   * 对应笔记：[`study-docs/05-chord.md`](./study-docs/05-chord.md)（已完成）、[`study-docs/05-durable.md`](./study-docs/05-durable.md)（已完成）、[`study-docs/05-codemode.md`](./study-docs/05-codemode.md)（已完成）、[`study-docs/05-evals.md`](./study-docs/05-evals.md)（已完成）、`study-docs/05-advanced-topics.md`（待创建）
+5. **阶段 4：进阶专题（全部已完成）**
+   * 目标：研究 `packages/chord`（跨进程对象运行时与插件热重载）、`packages/durable`（长时状态持久化）、`packages/codemode`（沙盒化代码编排与确定性重放）、`packages/evals`（Agent 评测与千工具对照实验室）以及 `packages/telemetry`（厂商中立可观测链路）。
+   * 对应笔记：[`study-docs/05-chord.md`](./study-docs/05-chord.md)（已完成）、[`study-docs/05-durable.md`](./study-docs/05-durable.md)（已完成）、[`study-docs/05-codemode.md`](./study-docs/05-codemode.md)（已完成）、[`study-docs/05-evals.md`](./study-docs/05-evals.md)（已完成）、[`study-docs/05-telemetry.md`](./study-docs/05-telemetry.md)（已完成）
 
 ---
 
@@ -91,6 +91,7 @@ Pi 是一个基于 **TypeScript + Monorepo** 构建的 AI Agent 工具包与运�
 * [`study-docs/05-durable.md`](./study-docs/05-durable.md) —— `packages/durable` 第一性原理拆解（0 基础零代码版）。
 * [`study-docs/05-codemode.md`](./study-docs/05-codemode.md) —— `packages/codemode` 第一性原理拆解（0 基础零代码版）。
 * [`study-docs/05-evals.md`](./study-docs/05-evals.md) —— `packages/evals` 第一性原理拆解（0 基础零代码版）。
+* [`study-docs/05-telemetry.md`](./study-docs/05-telemetry.md) —— `packages/telemetry` 第一性原理拆解（0 基础零代码版）。
 
 ---
 

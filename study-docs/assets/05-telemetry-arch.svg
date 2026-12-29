@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 760" width="1120" height="760">
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 22px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 13px; fill: #475569; }
+      .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; rx: 14; ry: 14; }
+      .card-blue { fill: #eff6ff; stroke: #3b82f6; stroke-width: 2; rx: 14; ry: 14; }
+      .card-amber { fill: #fffbeb; stroke: #f59e0b; stroke-width: 2; rx: 14; ry: 14; }
+      .card-emerald { fill: #ecfdf5; stroke: #10b981; stroke-width: 2; rx: 14; ry: 14; }
+      .card-violet { fill: #f5f3ff; stroke: #8b5cf6; stroke-width: 2; rx: 14; ry: 14; }
+      .pill { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.2; rx: 8; ry: 8; }
+      .h2 { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 15px; font-weight: 700; fill: #0f172a; }
+      .h3 { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 13px; font-weight: 700; fill: #1e293b; }
+      .body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 12px; fill: #334155; }
+      .small { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 11px; fill: #64748b; }
+      .badge-blue { fill: #2563eb; rx: 6; ry: 6; }
+      .badge-amber { fill: #d97706; rx: 6; ry: 6; }
+      .badge-emerald { fill: #059669; rx: 6; ry: 6; }
+      .badge-violet { fill: #7c3aed; rx: 6; ry: 6; }
+      .badge-text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 11px; font-weight: 700; fill: #ffffff; }
+      .arrow { stroke: #475569; stroke-width: 2; fill: none; marker-end: url(#arrowhead); }
+      .arrow-blue { stroke: #2563eb; stroke-width: 2; fill: none; marker-end: url(#arrowhead-blue); }
+      .arrow-emerald { stroke: #059669; stroke-width: 2; fill: none; marker-end: url(#arrowhead-emerald); }
+      .arrow-dashed { stroke: #7c3aed; stroke-width: 1.8; stroke-dasharray: 6 4; fill: none; marker-end: url(#arrowhead-violet); }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#475569"/>
+    </marker>
+    <marker id="arrowhead-blue" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#2563eb"/>
+    </marker>
+    <marker id="arrowhead-emerald" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#059669"/>
+    </marker>
+    <marker id="arrowhead-violet" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#7c3aed"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="760" class="bg"/>
+
+  <!-- Header -->
+  <text x="40" y="44" class="title">packages/telemetry 厂商中立可观测架构图（0 基础非代码版）</text>
+  <text x="40" y="68" class="subtitle">核心思路：给全链路统一发一本「透明快递追踪单」，不绑定任何监控厂商，跨进程/跨停顿不断线，还能用同一份考卷检验所有后端</text>
+
+  <!-- Step 1: Business Modules & Typed Schemas -->
+  <rect x="40" y="92" width="1040" height="122" class="card-blue"/>
+  <rect x="56" y="106" width="144" height="22" class="badge-blue"/>
+  <text x="128" y="121" text-anchor="middle" class="badge-text">① 业务模块按契约打点</text>
+  <text x="212" y="122" class="h2">每个模块只记「强类型关键节点」，绝不随手乱打日志</text>
+
+  <rect x="56" y="138" width="322" height="62" class="pill"/>
+  <text x="70" y="158" class="h3">🤖 模型调用层 (pi-ai)</text>
+  <text x="70" y="177" class="small">只记请求起止、首字到达、内容块、Token 与花费</text>
+  <text x="70" y="192" class="small">严禁每个微小流式碎片都发事件，防止账单刷爆</text>
+
+  <rect x="398" y="138" width="322" height="62" class="pill"/>
+  <text x="412" y="158" class="h3">📓 持久化任务层 (pi-durable)</text>
+  <text x="412" y="177" class="small">记录任务提交、各阶段耗时、检查点与重放事件</text>
+  <text x="412" y="192" class="small">休眠几小时后唤醒，照样接回同一条完整链路</text>
+
+  <rect x="740" y="138" width="324" height="62" class="pill"/>
+  <text x="754" y="158" class="h3">🌐 跨进程协作层 (chord)</text>
+  <text x="754" y="177" class="small">串联浏览器点击 → 服务端中继 → Worker 执行</text>
+  <text x="754" y="192" class="small">由服务端统一收口落库并盖上调用者身份印章</text>
+
+  <!-- Step 2: Vendor-Neutral Contract + Propagation & Links -->
+  <line x1="560" y1="214" x2="560" y2="244" class="arrow-blue"/>
+
+  <rect x="40" y="246" width="1040" height="156" class="card-violet"/>
+  <rect x="56" y="260" width="156" height="22" class="badge-violet"/>
+  <text x="134" y="275" text-anchor="middle" class="badge-text">② 统一契约与跨界接力层</text>
+  <text x="224" y="276" class="h2">三大可观测支柱 + 跨进程「接力护照」与「因果超链接」</text>
+
+  <rect x="56" y="294" width="322" height="92" class="pill"/>
+  <text x="70" y="314" class="h3">🌲 链路片段 (Span) 与关键事件</text>
+  <text x="70" y="334" class="body">• 记录某一步的起止时间、状态与结构化属性</text>
+  <text x="70" y="352" class="body">• 上下文永远自带一个有效片段（未开启时自动</text>
+  <text x="70" y="368" class="body">  退化为零开销 NOOP，业务代码无需判空）</text>
+
+  <rect x="398" y="294" width="322" height="92" class="pill"/>
+  <text x="412" y="314" class="h3">📊 三大强类型指标 (Metrics)</text>
+  <text x="412" y="334" class="body">• 只增计数器：累计 Token、调用次数、花费</text>
+  <text x="412" y="352" class="body">• 上下波动表：当前正在运行的活跃任务数</text>
+  <text x="412" y="368" class="body">• 分布直方图：首字延迟、阶段耗时分布</text>
+
+  <rect x="740" y="294" width="324" height="92" class="pill"/>
+  <text x="754" y="314" class="h3">🛂 接力护照 (Carrier) + 因果链接 (Link)</text>
+  <text x="754" y="334" class="body">• 护照透传：跨进程/跨重启打包并还原追踪号</text>
+  <text x="754" y="352" class="body">• 因果超链接：后台长任务独立建树，同时挂钩</text>
+  <text x="754" y="368" class="body">  指向发起者的链接，既清爽又不丢来龙去脉</text>
+
+  <!-- Step 3: Pluggable Adapters & Conformance Gate -->
+  <line x1="340" y1="402" x2="340" y2="434" class="arrow"/>
+  <line x1="800" y1="402" x2="800" y2="434" class="arrow-dashed"/>
+
+  <rect x="40" y="436" width="600" height="146" class="card-amber"/>
+  <rect x="56" y="450" width="144" height="22" class="badge-amber"/>
+  <text x="128" y="465" text-anchor="middle" class="badge-text">③ 可插拔适配器后端</text>
+  <text x="212" y="466" class="h2">业务代码零修改，按场景自由切换</text>
+
+  <rect x="56" y="484" width="176" height="82" class="pill"/>
+  <text x="68" y="504" class="h3">🔇 零开销空实现</text>
+  <text x="68" y="524" class="small">默认关闭状态</text>
+  <text x="68" y="540" class="small">不占内存不写盘</text>
+  <text x="68" y="556" class="small">零性能拖累</text>
+
+  <rect x="248" y="484" width="176" height="82" class="pill"/>
+  <text x="260" y="504" class="h3">🧪 内存参考适配器</text>
+  <text x="260" y="524" class="small">开发与测试专用</text>
+  <text x="260" y="540" class="small">同时实现读写档案库</text>
+  <text x="260" y="556" class="small">毫秒级查链路与指标</text>
+
+  <rect x="440" y="484" width="184" height="82" class="pill"/>
+  <text x="452" y="504" class="h3">🗄️ 生产级外部后端</text>
+  <text x="452" y="524" class="small">如 Chord SQLite 存储</text>
+  <text x="452" y="540" class="small">定时聚合 + 批量落盘</text>
+  <text x="452" y="556" class="small">或接入任意第三方平台</text>
+
+  <rect x="664" y="436" width="416" height="146" class="card"/>
+  <rect x="680" y="450" width="148" height="22" class="badge-violet"/>
+  <text x="754" y="465" text-anchor="middle" class="badge-text">④ 一致性验收考卷</text>
+  <text x="840" y="466" class="h2">一纸标准管住所有适配器</text>
+  <text x="680" y="494" class="body">• 只要宣称兼容 Pi 遥测契约，无论是内存版、</text>
+  <text x="680" y="514" class="body">  SQLite 版还是自研云端后端，都必须跑过内置</text>
+  <text x="680" y="534" class="body">  一致性测试套件（生命周期、透传、链接、指标、</text>
+  <text x="680" y="554" class="body">  分页查询），杜绝「换个后端就漏数据」的隐患。</text>
+
+  <!-- Step 4: Unified Query Store & Safe Renderer -->
+  <line x1="340" y1="582" x2="340" y2="614" class="arrow-emerald"/>
+
+  <rect x="40" y="616" width="500" height="114" class="card-emerald"/>
+  <rect x="56" y="630" width="144" height="22" class="badge-emerald"/>
+  <text x="128" y="645" text-anchor="middle" class="badge-text">⑤ 统一档案查询库</text>
+  <text x="212" y="646" class="h2">按条件检索历史链路与聚合指标</text>
+  <text x="56" y="672" class="body">• 查链路（findTraces / getTrace）：支持按名称、属性、是否报错、</text>
+  <text x="56" y="692" class="body">  时间窗口精准过滤，并提供游标分页</text>
+  <text x="56" y="712" class="body">• 查指标（findMetrics）：快速拉取 Token、延迟与活跃任务趋势</text>
+
+  <rect x="580" y="616" width="500" height="114" class="card"/>
+  <rect x="596" y="630" width="144" height="22" class="badge-emerald"/>
+  <text x="668" y="645" text-anchor="middle" class="badge-text">⑥ 安全链路渲染器</text>
+  <text x="752" y="646" class="h2">把复杂调用树画成一目了然的时间轴</text>
+  <text x="596" y="672" class="body">• 清晰呈现跨宿主（浏览器 → 服务端 → Worker）的父子耗时瀑布</text>
+  <text x="596" y="692" class="body">• 安全转义：自动转义不可见控制字符，防止恶意文本破坏终端画面</text>
+  <text x="596" y="712" class="body">• 既适合开发者命令行排障，也方便直接嵌入桌面/网页诊断面板</text>
+
+  <line x1="540" y1="673" x2="578" y2="673" class="arrow-emerald"/>
+</svg>

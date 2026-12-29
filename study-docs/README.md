@@ -19,6 +19,7 @@
 * [`05-durable.md`](./05-durable.md) —— **从第一性原理看懂 `packages/durable`（0 基础零代码版）**：用 5 条生活常识推导单行原子账本、任务检查点状态机、先记账再执行与 `replay: "safe"` 防重放、零进程停放（Park/Signal/Timer）与无损分叉/虚拟时钟，附非代码 SVG 图解与费曼总结。
 * [`05-codemode.md`](./05-codemode.md) —— **从第一性原理看懂 `packages/codemode`（0 基础零代码版）**：用 5 条生活常识推导 QuickJS Wasm 零信任沙盒、三形态运行解耦、BM25 按需工具发现、宽容找名与迟到命名空间等待、以及确定性时间胶囊重放，附非代码 SVG 图解与费曼总结。
 * [`05-evals.md`](./05-evals.md) —— **从第一性原理看懂 `packages/evals`（0 基础零代码版）**：用 5 条生活常识推导成对双盲对照实验、防作弊 Docker 封闭考场、真实运行时与本地模拟靶场客观判卷、42 个 MCP / 1,230 工具噪声实验室与单变量旋钮实验，附非代码 SVG 图解与费曼总结。
+* [`05-telemetry.md`](./05-telemetry.md) —— **从第一性原理看懂 `packages/telemetry`（0 基础零代码版）**：用 5 条生活常识推导厂商中立契约与零开销 NOOP、强类型埋点与克制信号、跨进程接力护照与因果超链接、统一查询库与防注入渲染器、以及一致性验收考卷，附非代码 SVG 图解与费曼总结。
 
 ## 文档命名规范
 
@@ -36,7 +37,7 @@
 * `05-durable.md`：`packages/durable` 持久化长时会话与任务运行时第一性原理拆解
 * `05-codemode.md`：`packages/codemode` 沙盒化代码编排与确定性重放第一性原理拆解
 * `05-evals.md`：`packages/evals` 评测与千工具对照实验室第一性原理拆解
-* `05-advanced-topics.md`：`telemetry` 等进阶模块笔记
+* `05-telemetry.md`：`packages/telemetry` 厂商中立可观测契约、链路追踪与一致性验收第一性原理拆解
 
 ## 当前学习进度
 
@@ -54,4 +55,4 @@
 - [x] 阶段 4（进阶）：`packages/durable` 第一性原理拆解（`05-durable.md`）
 - [x] 阶段 4（进阶）：`packages/codemode` 第一性原理拆解（`05-codemode.md`）
 - [x] 阶段 4（进阶）：`packages/evals` 第一性原理拆解（`05-evals.md`）
-- [ ] 阶段 4（进阶）：`telemetry` 选修与总结
+- [x] 阶段 4（进阶）：`packages/telemetry` 第一性原理拆解（`05-telemetry.md`）
