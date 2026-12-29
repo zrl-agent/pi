@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 760" width="1120" height="760">
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 22px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 13px; fill: #475569; }
+      .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; rx: 14; ry: 14; }
+      .card-blue { fill: #eff6ff; stroke: #3b82f6; stroke-width: 2; rx: 14; ry: 14; }
+      .card-amber { fill: #fffbeb; stroke: #f59e0b; stroke-width: 2; rx: 14; ry: 14; }
+      .card-emerald { fill: #ecfdf5; stroke: #10b981; stroke-width: 2; rx: 14; ry: 14; }
+      .card-violet { fill: #f5f3ff; stroke: #8b5cf6; stroke-width: 2; rx: 14; ry: 14; }
+      .pill { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.2; rx: 8; ry: 8; }
+      .h2 { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 15px; font-weight: 700; fill: #0f172a; }
+      .h3 { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 13px; font-weight: 700; fill: #1e293b; }
+      .body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 12px; fill: #334155; }
+      .small { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 11px; fill: #64748b; }
+      .badge-blue { fill: #2563eb; rx: 6; ry: 6; }
+      .badge-amber { fill: #d97706; rx: 6; ry: 6; }
+      .badge-emerald { fill: #059669; rx: 6; ry: 6; }
+      .badge-violet { fill: #7c3aed; rx: 6; ry: 6; }
+      .badge-text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 11px; font-weight: 700; fill: #ffffff; }
+      .arrow { stroke: #475569; stroke-width: 2; fill: none; marker-end: url(#arrowhead); }
+      .arrow-blue { stroke: #2563eb; stroke-width: 2; fill: none; marker-end: url(#arrowhead-blue); }
+      .arrow-emerald { stroke: #059669; stroke-width: 2; fill: none; marker-end: url(#arrowhead-emerald); }
+      .arrow-violet { stroke: #7c3aed; stroke-width: 2; fill: none; marker-end: url(#arrowhead-violet); }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#475569"/>
+    </marker>
+    <marker id="arrowhead-blue" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#2563eb"/>
+    </marker>
+    <marker id="arrowhead-emerald" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#059669"/>
+    </marker>
+    <marker id="arrowhead-violet" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#7c3aed"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="760" class="bg"/>
+
+  <!-- Header -->
+  <text x="40" y="44" class="title">packages/evals 评测与实验平台全景图（0 基础非代码版）</text>
+  <text x="40" y="68" class="subtitle">核心思路：用「双盲对照 + 封闭考场 + 真实千工具噪声靶场 + 行为判卷」替代拍脑袋，用硬数据衡量 Agent 到底变强了没有</text>
+
+  <!-- Step 1: Experiment Design -->
+  <rect x="40" y="92" width="1040" height="106" class="card-blue"/>
+  <rect x="56" y="106" width="128" height="22" class="badge-blue"/>
+  <text x="120" y="121" text-anchor="middle" class="badge-text">① 受控对照实验设计</text>
+  <text x="196" y="122" class="h2">不靠单次运气，每次只改一个变量做「实验组 vs 对照组」重复对比</text>
+  <text x="56" y="148" class="body">• 文档增益实验：同一道开发题，A 组给看官方文档、B 组不给看，检验文档到底有没有真正帮到 AI</text>
+  <text x="56" y="168" class="body">• 工具形态实验：同一道算账/校验题，对比「代码模式 vs 工具搜索」或切换不同提示词呈现方式（--presentation）</text>
+  <text x="56" y="188" class="body">• 多次重复采样：每组重复跑多轮，用通过率、增益差值（Lift）和稳定性说话，避免被单次碰巧蒙对误导</text>
+
+  <!-- Arrows down to Two Arenas -->
+  <line x1="300" y1="198" x2="300" y2="232" class="arrow-blue"/>
+  <line x1="820" y1="198" x2="820" y2="232" class="arrow-violet"/>
+
+  <!-- Step 2 Left: Sealed Docker Exam Room -->
+  <rect x="40" y="234" width="500" height="206" class="card-amber"/>
+  <rect x="56" y="248" width="142" height="22" class="badge-amber"/>
+  <text x="127" y="263" text-anchor="middle" class="badge-text">② 封闭 Docker 考场</text>
+  <text x="210" y="264" class="h2">防作弊隔离：绝不让 AI 偷看源码</text>
+
+  <rect x="56" y="282" width="468" height="68" class="pill"/>
+  <text x="72" y="302" class="h3">🔒 干净考场环境（只装成品，不留源码树）</text>
+  <text x="72" y="322" class="body">容器里仅安装打包后的运行时成品，彻底切断 AI 去翻真实</text>
+  <text x="72" y="340" class="body">源码抄答案的可能，确保实验组与对照组的唯一差别就是文档</text>
+
+  <rect x="56" y="360" width="468" height="66" class="pill"/>
+  <text x="72" y="380" class="h3">📋 覆盖六大真实场景 + 独立文档审计</text>
+  <text x="72" y="400" class="body">写扩展、配自定义模型商、配 OpenAI、写提示词模板、写 TUI 组件；</text>
+  <text x="72" y="418" class="body">另设专项文档审计（eval:audit），逐页核对文档与真实代码是否一致</text>
+
+  <!-- Step 2 Right: Code Mode Lab (42 MCP / 1230 tools) -->
+  <rect x="580" y="234" width="500" height="206" class="card-violet"/>
+  <rect x="596" y="248" width="152" height="22" class="badge-violet"/>
+  <text x="672" y="263" text-anchor="middle" class="badge-text">③ 千工具噪声实验室 (lab)</text>
+  <text x="760" y="264" class="h2">贴近真实生产的「嘈杂考场」</text>
+
+  <rect x="596" y="282" width="468" height="68" class="pill"/>
+  <text x="612" y="302" class="h3">🧰 42 个真实公开 MCP 目录 · 1,230 个工具</text>
+  <text x="612" y="322" class="body">把 GitHub / K8s / AWS / Datadog 等千余个工具当背景噪声一起挂上，</text>
+  <text x="612" y="340" class="body">告别「3 选 1」玩具测试，逼出真实世界的找工具、分页和单位换算坑</text>
+
+  <rect x="596" y="360" width="468" height="66" class="pill"/>
+  <text x="612" y="380" class="h3">🎛️ 模拟剧本 + 真实连线 + 8 种提示词呈现旋钮</text>
+  <text x="612" y="400" class="body">既可用脚本化假回复高速低成本复测，也可直连真实 MCP 服务；</text>
+  <text x="612" y="418" class="body">一键切换工具返回值提示策略，精准定位哪种写法最省 Token、最少出错</text>
+
+  <!-- Arrows down to Step 3 -->
+  <line x1="290" y1="440" x2="290" y2="474" class="arrow"/>
+  <line x1="830" y1="440" x2="830" y2="474" class="arrow"/>
+
+  <!-- Step 3: Real Behavior Verification (Oracles) -->
+  <rect x="40" y="476" width="1040" height="114" class="card-emerald"/>
+  <rect x="56" y="490" width="132" height="22" class="badge-emerald"/>
+  <text x="122" y="505" text-anchor="middle" class="badge-text">④ 真实行为客观判卷</text>
+  <text x="200" y="506" class="h2">不让 AI 自己夸自己，把 AI 写出来的东西真正装上跑一遍！</text>
+
+  <rect x="56" y="524" width="322" height="52" class="pill"/>
+  <text x="70" y="544" class="h3">⚙️ 装进真实运行时验货</text>
+  <text x="70" y="564" class="small">扩展/模板/模型配置直接加载执行，看行为是否达标</text>
+
+  <rect x="398" y="524" width="322" height="52" class="pill"/>
+  <text x="412" y="544" class="h3">🌐 本地模拟服务器靶场</text>
+  <text x="412" y="564" class="small">启动本地模拟 HTTP 服务，稳定验证请求路径与鉴权</text>
+
+  <rect x="740" y="524" width="324" height="52" class="pill"/>
+  <text x="754" y="544" class="h3">📏 零臃肿精准评分器</text>
+  <text x="754" y="564" class="small">精确断言 + 内置文本相似度计算，剔除重型第三方依赖</text>
+
+  <!-- Arrow down to Step 4 -->
+  <line x1="560" y1="590" x2="560" y2="622" class="arrow-emerald"/>
+
+  <!-- Step 4: Repeatable Reports & Decision -->
+  <rect x="40" y="624" width="1040" height="106" class="card"/>
+  <rect x="56" y="638" width="144" height="22" class="badge-blue"/>
+  <text x="128" y="653" text-anchor="middle" class="badge-text">⑤ 可复现成绩单与回放</text>
+  <text x="212" y="654" class="h2">留存完整会话录像、脚本报错、Token 与花费，驱动工程决策</text>
+  <text x="56" y="680" class="body">• 成绩单汇总（report）：自动统计有效成对样本数、实验组/对照组通过率、增益差值、平均脚本轮次、输入 Token 与花费</text>
+  <text x="56" y="700" class="body">• 逐次解剖（show）：完整保留每一轮对话记录、模型写过的每段脚本及报错详情，快速看清「为什么某次算错了分/元或拼错了工具名」</text>
+  <text x="56" y="720" class="small">真实战绩示例：通过实验室数据证明，给提示词加上一行返回值说明后，模型单任务平均脚本次数从 2.6 次降至 1.1–1.5 次，Token 消耗近乎腰斩</text>
+</svg>
